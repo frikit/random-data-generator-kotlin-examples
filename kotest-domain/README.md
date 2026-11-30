@@ -48,7 +48,9 @@ arithmetic, for the tests to compare with.
   for the whole `StayPeriod`.
 - **A field rule reaches the generated type's own fields only.** `rule("payment.amount")` is refused as an unknown
   field; the voucher's amount, inside the sealed `PaymentMethod`, comes from `ruleForType<Money>`, which applies to
-  every `Money` of the object.
+  every `Money` of the object. For one field of a nested class, the family's guide shows a field override on a core
+  configuration ([beyond the DSL](https://frikit.github.io/random-data-generator-core/guides/kotlin-dsl/#beyond-the-dsl));
+  the Java `ObjectFaker` refuses every rule on a Kotlin `val`.
 - **The DSL builds its own configuration.** It cannot take a `GeneratorConfig`, so the fixtures pass on its seed and
   locale with `config { seed(...); locale(...) }`. Neither `config { }` nor `rdgConfig { }` has a clock setting, so
   values the DSL generates itself use the system clock. Every date here comes from a rule over the configuration's
