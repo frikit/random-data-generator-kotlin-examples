@@ -6,7 +6,7 @@
 
 - [README](README.md): the showcases, the pinned versions, and how to build and check them
 - [kotest-domain](kotest-domain/README.md): the booking domain (Gradle): Kotest property tests over generated objects, DSL rules and replay from a failure message
-- [ktor-service](ktor-service/README.md): the Ktor service (Gradle): requests generated with the Kotlin DSL, sent to a real Ktor server in tests
+- [ktor-service](ktor-service/README.md): the Ktor service (Gradle): requests generated with the Kotlin DSL, sent to the service in Ktor's test host
 
 ## Development
 

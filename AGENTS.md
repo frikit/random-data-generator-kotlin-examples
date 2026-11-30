@@ -17,7 +17,7 @@ its README names**, so what a reader copies from it works.
    only places that talk to agents; `llms.txt` is an index of the docs and says nothing else.
 2. **Conventional Commits**, one logical change per commit, factual messages with no trailers (`feat(kotest-domain):`,
    `fix(ktor-service):`, `build(deps):`, `docs:`, `chore:`). Never change the git identity (`git config user.*`).
-3. **Run `scripts/check.sh` before every commit.** It installs the pinned builds, checks that every showcase names
+3. **Run `scripts/check.sh` before every commit.** It checks the names the docs give, installs the pinned builds, checks that every showcase names
    them, and builds and tests every showcase from clean, formatting included.
 4. **Never weaken a test to make it pass.** A showcase's tests are its demonstration: never lower a count or an
    iteration number, drop a check, skip a test, or assert less than before. When a value the family generates
@@ -66,6 +66,7 @@ its README names**, so what a reader copies from it works.
 | `kotest-domain/` | Kotest property tests over a hotel booking domain; `BookingFixtures` holds its fixtures, `PriceList` the independent price calculation |
 | `ktor-service/` | A Ktor 3 customer service; `CustomerFixtures` holds the generated requests and the breakages for invalid ones |
 | `scripts/check.sh` | The gate |
+| `scripts/verify_contributor_docs.py`, `scripts/contributor-docs-allowlist.txt` | The docs check that `scripts/check.sh` runs first, and its exceptions |
 | `scripts/install_core.sh`, `scripts/install_kotlin.sh` | Build the pinned commits and install them into Maven local |
 | `scripts/verify_pins.sh` | Fails when a showcase's build names other versions than the pins |
 | `gradle.properties` | The pins: `coreRevision`, `coreVersion`, `kotlinRevision`, `kotlinVersion` |
@@ -91,7 +92,7 @@ recipe; `kotest-domain/README.md` shows how to replay with both.
 - **Reading the API.** Use the family's documentation and the public API of the pinned commits
   ([RdgDsl.kt](https://github.com/frikit/random-data-generator-kotlin/blob/main/kotlin-dsl/src/main/kotlin/io/github/frikit/rdg/dsl/RdgDsl.kt)
   and [RdgArb.kt](https://github.com/frikit/random-data-generator-kotlin/blob/main/kotest-extensions/src/main/kotlin/io/github/frikit/rdg/kotest/RdgArb.kt)
-  in random-data-generator-kotlin), not memory. Where the
+  on random-data-generator-kotlin's `main`; the pinned commit is `kotlinRevision`), not memory. Where the
   library does not do what a showcase needs, say so in the showcase's README and handle it in the open (a rule, a
   type rule, a fixture), never by hiding it.
 - **Adding a showcase** (after the owner agrees):
@@ -108,6 +109,9 @@ recipe; `kotest-domain/README.md` shows how to replay with both.
   and `kotlinVersion`, together, in `gradle.properties` and in every showcase's `gradle.properties`; the kotlin commit
   must pin the same core commit. Both commits must be on their repository's `main`. Then reread what `AGENTS.md` and the READMEs say
   about the library's behaviour: a new pin can make a sentence untrue.
+- **Upgrading a dependency** (after the owner agrees): change its version in each showcase's `build.gradle.kts`
+  and in the README's "Versions" section, to the latest stable release on Maven Central, run `scripts/check.sh`,
+  and say in the showcase's README if what it shows changes.
 - **Seeds.** Tests that are not pinned run with a new seed each time. A test must pass for every seed; if it fails,
   replay the printed seed and fix the cause.
 
@@ -143,8 +147,9 @@ last. The user guides of every module are on the [documentation site](https://fr
 
 - `scripts/check.sh` fails in a showcase after the pins moved: read what the new commits changed (their changelogs)
   before you touch a test; a test that asserts less is never the fix (rule 4).
-- A property test fails for one seed only: Kotest prints the seed, and `checkAllWithRecipe` the recipe; run it
-  again with both, as `ReplayFailureTest` does, and fix the cause. Never pin another seed to make it pass.
+- A test fails for one seed only: in `kotest-domain`, Kotest prints the seed and `checkAllWithRecipe` the recipe;
+  run it again with both, as `ReplayFailureTest` does. In `ktor-service`, run it again with `-PrdgSeed=<seed>`, as
+  under "Commands". Fix the cause; never pin another seed to make it pass.
 - An install script says a pin is not on its repository's main branch, or that the two pins name different core
   commits: the pins must name merged commits, and the language commit must pin the same core as this repository.
 - `scripts/verify_pins.sh` says a build names other versions than the pins: set the build's versions to the pins.
