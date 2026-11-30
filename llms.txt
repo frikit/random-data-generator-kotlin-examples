@@ -1,0 +1,13 @@
+# random-data-generator-kotlin-examples
+
+> Showcases of random-data-generator in Kotlin: small but real projects, each with its own build, whose tests show how a team uses random-data-generator-core with the Kotlin DSL and the Kotest extensions of random-data-generator-kotlin.
+
+## Docs
+
+- [README](README.md): the showcases, the pinned versions, and how to build and check them
+- [kotest-domain](kotest-domain/README.md): the booking domain (Gradle): Kotest property tests over generated objects, DSL rules and replay from a failure message
+- [ktor-service](ktor-service/README.md): the Ktor service (Gradle): requests generated with the Kotlin DSL, sent to the service in Ktor's test host
+
+## Development
+
+- [AGENTS.md](AGENTS.md): contributor rules, layout, commands, how to work and the definition of done

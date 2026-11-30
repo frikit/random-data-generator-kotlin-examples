@@ -1,0 +1,7 @@
+# Exceptions for scripts/verify_contributor_docs.py: one per line, as "name <text>", "unchecked <glob>" or "unlisted <glob>".
+
+# Core's Java fixture API, which kotest-domain's README says refuses rules on a Kotlin val.
+name ObjectFaker
+
+# The file that only imports AGENTS.md.
+unlisted CLAUDE.md

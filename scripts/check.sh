@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# The gate: run it before every commit. It installs the pinned random-data-generator builds, checks that every
-# showcase names them, and builds every showcase from clean: formatting (Spotless with ktlint, for the Kotlin sources
-# and the Gradle scripts), compilation and tests. Any failure stops it.
+# The gate: run it before every commit. It checks the names the docs give (scripts/verify_contributor_docs.py),
+# installs the pinned random-data-generator builds, checks that every showcase names them, and builds every showcase
+# from clean: formatting (Spotless with ktlint, for the Kotlin sources and the Gradle scripts), compilation and
+# tests. Any failure stops it.
 #
 # Usage: scripts/check.sh
 set -euo pipefail
@@ -19,6 +20,9 @@ fail() {
 }
 
 scripts/require_java21.sh
+# Every name the docs give (paths, classes, commands, links) still exists, and llms.txt indexes every
+# document. It takes a moment, so it runs before the builds.
+python3 -I scripts/verify_contributor_docs.py . || fail "the docs name something that does not exist"
 
 step "Install the pinned random-data-generator builds"
 scripts/install_core.sh
