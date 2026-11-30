@@ -1,0 +1,86 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+val rdgCoreVersion = providers.gradleProperty("rdgCoreVersion").get()
+val rdgKotlinVersion = providers.gradleProperty("rdgKotlinVersion").get()
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        // Until random-data-generator is on Maven Central, core and the Kotlin DSL are the development builds that
+        // scripts/install_core.sh and scripts/install_kotlin.sh install to Maven local. Nothing else may come from
+        // Maven local, and these two come from nowhere else.
+        if (rdgCoreVersion.contains("-dev.") || rdgKotlinVersion.contains("-dev.")) {
+            exclusiveContent {
+                forRepository { mavenLocal() }
+                filter {
+                    includeModule("io.github.frikit", "random-data-generator-core")
+                    includeModule("io.github.frikit", "random-data-generator-kotlin-dsl")
+                }
+            }
+        }
+        mavenCentral()
+    }
+}
+
+val currentJava =
+    org.gradle.api.JavaVersion
+        .current()
+if (!currentJava.isCompatibleWith(org.gradle.api.JavaVersion.VERSION_21)) {
+    throw org.gradle.api.GradleException(
+        "The showcases build with Java 21+ (the code targets Java 17). Current runtime: " +
+            System.getProperty("java.version") +
+            " at " +
+            System.getProperty("java.home") +
+            ". Set JAVA_HOME to a JDK 21 installation and retry.",
+    )
+}
+
+// A development version must be the jar that the install script built: the script records the commit it built and
+// the jar's SHA-256 next to the jar, and the version names the first 12 characters of that commit, so a jar
+// installed some other way fails here.
+fun requireInstalledByScript(
+    module: String,
+    version: String,
+    marker: String,
+    script: String,
+) {
+    if (!version.contains("-dev.")) {
+        return
+    }
+    val directory =
+        File(System.getProperty("user.home"), ".m2/repository/io/github/frikit/random-data-generator-$module/$version")
+    val jar = directory.resolve("random-data-generator-$module-$version.jar")
+    val record = directory.resolve(marker)
+    val installed =
+        jar.isFile &&
+            record.isFile &&
+            run {
+                val digest =
+                    java.security.MessageDigest
+                        .getInstance("SHA-256")
+                        .digest(jar.readBytes())
+                        .joinToString("") { byte -> "%02x".format(byte) }
+                val (revision, recorded) =
+                    record
+                        .readText()
+                        .trim()
+                        .split(" ")
+                        .let { it[0] to it.getOrElse(1) { "" } }
+                version == "1.0.0-dev.${revision.take(12)}" && recorded == digest
+            }
+    if (!installed) {
+        throw org.gradle.api.GradleException(
+            "Maven local has no random-data-generator-$module $version installed by $script. " +
+                "Run $script from the repository root and retry.",
+        )
+    }
+}
+requireInstalledByScript("core", rdgCoreVersion, "rdg-core-revision.txt", "scripts/install_core.sh")
+requireInstalledByScript("kotlin-dsl", rdgKotlinVersion, "rdg-kotlin-revision.txt", "scripts/install_kotlin.sh")
+
+rootProject.name = "ktor-service"
