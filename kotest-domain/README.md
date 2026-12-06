@@ -41,19 +41,20 @@ arithmetic, for the tests to compare with.
 
 ## What the DSL does not do for this domain, and how the fixtures handle it
 
-- **A rule is a function of nothing.** It sees neither the object's other fields nor the generator's random source.
-  So every rule draws from a core generator (`IntGenerator`, `DateGenerator`, `PickGenerator`) seeded from a named
-  stream of the same configuration (`RandomDataGenerator.of(config).streamConfig("...")`), which keeps the fixtures
-  reproducible from one seed. An invariant across fields, check-out after check-in, is generated as one value: a rule
+- **A rule does not see the object.** It cannot read the object's other fields. Its receiver, a `RuleScope`, gives it
+  a random source of its own that follows the configuration's seed; the fixtures leave it unused, and every rule draws
+  from a core generator (`IntGenerator`, `DateGenerator`, `PickGenerator`) seeded from a named stream of the same
+  configuration (`RandomDataGenerator.of(config).streamConfig("...")`), which keeps the fixtures reproducible from one
+  seed. An invariant across fields, check-out after check-in, is generated as one value: a rule
   for the whole `StayPeriod`.
 - **A field rule reaches the generated type's own fields only.** `rule("payment.amount")` is refused as an unknown
   field; the voucher's amount, inside the sealed `PaymentMethod`, comes from `ruleForType<Money>`, which applies to
   every `Money` of the object. For one field of a nested class, the family's guide shows a field override on a core
   configuration ([beyond the DSL](https://frikit.github.io/random-data-generator-core/guides/kotlin-dsl/#beyond-the-dsl));
   the Java `ObjectFaker` refuses every rule on a Kotlin `val`.
-- **The DSL builds its own configuration.** It cannot take a `GeneratorConfig`, so the fixtures pass on its seed and
-  locale with `config { seed(...); locale(...) }`. Neither `config { }` nor `rdgConfig { }` has a clock setting, so
-  values the DSL generates itself use the system clock. Every date here comes from a rule over the configuration's
+- **The fixtures give the DSL the seed and the locale only.** The DSL can start from a `GeneratorConfig` built
+  elsewhere (`config(base)`) and has a clock setting (`clock(...)`), but the fixtures pass on the seed and the locale
+  with `config { seed(...); locale(...) }`, so values the DSL generates itself use the system clock. Every date here comes from a rule over the configuration's
   clock instead, and the tests with a pinned seed set a fixed clock on the core builder (`BookingFixtures.config`),
   so they give the same bookings on any day.
 - **A value class with an `init` check refuses most generated values.** `RoomNumber` needs a rule; without one,
