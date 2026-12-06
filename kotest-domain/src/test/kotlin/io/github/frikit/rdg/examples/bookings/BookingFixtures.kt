@@ -22,19 +22,17 @@ import java.time.ZoneOffset
 /**
  * The fixtures of the booking tests, in one place.
  *
- * Each takes a seeded [GeneratorConfig]. The Kotlin DSL builds its own configuration and cannot take this one, so
- * each fixture passes on its seed and locale with `config { }`. A DSL rule is a function of nothing: it sees neither
- * the other fields of the object nor the generator's random source. So every rule draws from a core generator seeded
- * from a named stream of the same configuration, and an invariant that spans fields (check-out after check-in) is
- * produced as one value of its own type.
+ * Each takes a seeded [GeneratorConfig] and passes on its seed and locale to the Kotlin DSL with `config { }`. A DSL
+ * rule cannot see the other fields of the object, and the fixtures leave the random source of its `RuleScope` unused:
+ * every rule draws from a core generator seeded from a named stream of the same configuration, and an invariant that
+ * spans fields (check-out after check-in) is produced as one value of its own type.
  */
 object BookingFixtures {
     /** The tests' "now", so that a pinned seed gives the same rooms and requests on any day. */
     val clock: Clock = Clock.fixed(Instant.parse("2026-11-30T09:00:00Z"), ZoneOffset.UTC)
 
     /**
-     * A configuration with [seed] on the tests' [clock]. `rdgConfig { }` has no clock setting, so the clock is set on
-     * the core builder.
+     * A configuration with [seed] on the tests' [clock], which is set on the core builder.
      */
     fun config(seed: Long): GeneratorConfig = rdgConfig { seed(seed) }.toBuilder().clock(clock).build()
 

@@ -18,8 +18,8 @@ the demonstration.
 | [kotest-domain](kotest-domain/) | Gradle (Kotlin DSL), Kotlin, JVM 17 | Bookings for a small hotel (rooms, guests, stays, prices with discounts and city tax, a sealed payment hierarchy, value classes with invariants), tested with Kotest property tests whose every assertion is recalculated independently; a deliberately wrong property whose failure is replayed from the Kotest seed and the recipe in its message | `rdgArb`, `rdgReplayObjectArb`, `rdgIntArb`, `rdgLongArb`, `rdgPickArb`, `checkAllWithRecipe`, `rdg`, `rdgList`, `rdgGenerator`, `rdgConfig`, `rule`, `ruleForType`, `objectUniqueFields` |
 | [ktor-service](ktor-service/) | Gradle (Kotlin DSL), Kotlin, JVM 17 | A Ktor 3 customer service with kotlinx.serialization: generated customers created and read back through `testApplication`, the JSON checked property by property, and generated invalid payloads, one per validation rule, refused with 400 | `rdgList`, `rdgConfig`, `rule`, `RdgBuilder` |
 
-Neither showcase uses the Spring Boot starter: `rdg<T> { }` builds its own configuration and cannot take the
-starter's, so a Spring showcase of the DSL would show two things that do not connect.
+Neither showcase uses the Spring Boot starter. The DSL can start from the starter's configuration (`config(base)`
+inside `rdg<T> { }`), but no showcase shows it.
 
 ## Running
 

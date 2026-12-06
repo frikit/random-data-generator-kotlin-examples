@@ -22,7 +22,7 @@ import java.time.ZoneOffset
  *
  * Names and email addresses come from the field names, which object generation recognises. The country, the birth
  * date and the tags follow the service's rules through rules of the DSL; each rule draws from a core generator seeded
- * from a named stream of the configuration, because a DSL rule sees no random source of its own. A [Breakage]
+ * from a named stream of the configuration, not from the random source of the rule's `RuleScope`. A [Breakage]
  * replaces the rule of one property with one that breaks it, so the rest of each request stays valid.
  */
 object CustomerFixtures {
