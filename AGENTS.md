@@ -105,7 +105,7 @@ recipe; `kotest-domain/README.md` shows how to replay with both.
   4. Tests that generate many objects and judge them with something independent of the library (a second model of
      the rules, a recalculation, a parser), plus at least one that shows the check refuses bad data.
   5. A step in `scripts/check.sh`, a row in the README's showcase table and in the layout tables here.
-- **Moving the pins:** change `coreRevision` and `coreVersion` (`1.0.0-dev.<first 12 characters>`), or `kotlinRevision`
+- **Moving the pins:** change `coreRevision` and `coreVersion` (`0.1.0-dev.<first 12 characters>`), or `kotlinRevision`
   and `kotlinVersion`, together, in `gradle.properties` and in every showcase's `gradle.properties`; the kotlin commit
   must pin the same core commit. Both commits must be on their repository's `main`. Then reread what `AGENTS.md` and the READMEs say
   about the library's behaviour: a new pin can make a sentence untrue.
@@ -138,10 +138,10 @@ Eight repositories under [github.com/frikit](https://github.com/frikit), checked
 | [random-data-generator-kotlin-examples](https://github.com/frikit/random-data-generator-kotlin-examples) | Showcase projects in Kotlin | core, kotlin |
 | [random-data-generator-scala-examples](https://github.com/frikit/random-data-generator-scala-examples) | Showcase projects in Scala | core, scala |
 
-Until the 1.0.0 releases, a repository builds against pinned commits of the ones it names, as `1.0.0-dev.<sha12>`
-versions that its install scripts build. A change that crosses repositories lands in this order: core first, then
-each repository moves its pin to the merged commit (java before kotlin), the benchmarks and `-examples` repositories
-last. The user guides of every module are on the [documentation site](https://frikit.github.io/random-data-generator-core/).
+Until a repository is on Maven Central, the repositories that build against it pin one of its merged commits, as a
+`0.1.0-dev.<sha12>` version that the install scripts build. A change that crosses repositories lands in this order:
+core first, then each repository moves its pin to the merged commit (java before kotlin), the benchmarks and
+`-examples` repositories last. The user guides of every module are on the [documentation site](https://frikit.github.io/random-data-generator-core/).
 
 ## When you are stuck
 
