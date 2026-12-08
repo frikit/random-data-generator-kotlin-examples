@@ -7,9 +7,10 @@ showcase is a directory with its own build and a README that says what it shows 
 the demonstration.
 
 - **Documentation of the Kotlin API:** [frikit.github.io/random-data-generator-core/kotlin/](https://frikit.github.io/random-data-generator-core/kotlin/)
-- **Status:** nothing of the family is on Maven Central yet. Until the 1.0.0 releases, the showcases build against
-  pinned development builds (`1.0.0-dev.<commit>`) that the scripts below build from source and install into Maven
-  local. After 1.0.0 the builds name the released versions and the install scripts go.
+- **Status:** nothing of the family is on Maven Central yet; the first release will be 0.1.0. Until then, the
+  showcases build against pinned development builds (`0.1.0-dev.<commit>`) that the scripts below build from source
+  and install into Maven local. Once the family is on Maven Central, the builds name the released versions and the
+  install scripts go.
 
 ## Showcases
 
@@ -46,7 +47,7 @@ scripts/install_core.sh && scripts/install_kotlin.sh
 
 | Property | What it is |
 | --- | --- |
-| `coreRevision`, `coreVersion` | The commit of random-data-generator-core, and its version `1.0.0-dev.<first 12 characters>` |
+| `coreRevision`, `coreVersion` | The commit of random-data-generator-core, and its version `0.1.0-dev.<first 12 characters>` |
 | `kotlinRevision`, `kotlinVersion` | The commit of random-data-generator-kotlin (its `kotlin-dsl` and `kotest-extensions` modules), and its version |
 
 - `scripts/install_core.sh` and `scripts/install_kotlin.sh` build those commits from a fresh clone and install them
