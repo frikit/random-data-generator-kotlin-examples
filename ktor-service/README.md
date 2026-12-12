@@ -5,7 +5,7 @@ validation a public endpoint needs. Its tests start the service in Ktor's test h
 with the Kotlin DSL: valid ones, which must come back exactly as they were sent, and invalid ones, one kind per
 validation rule, which must be refused with 400.
 
-Gradle (Kotlin DSL), Kotlin 2.4.21 compiling for JVM 17, built with JDK 21. It builds on its own:
+Gradle (Kotlin DSL), Kotlin 2.5.0 compiling for JVM 17, built with JDK 21. It builds on its own:
 
 ```bash
 ../gradlew check   # or, from the repository root: ./gradlew -p ktor-service check

@@ -61,9 +61,9 @@ One showcase at a time:
 
 ## Versions
 
-The showcases build with the Kotlin 2.4.21 compiler; random-data-generator-kotlin 0.1.0 is built with 2.5.0. The
+The showcases build with the Kotlin 2.5.0 compiler, the version random-data-generator-kotlin 0.1.0 is built with. The
 family's jars are compiled for Kotlin language and API 2.2 and JVM 17, so any newer compiler reads them; Ktor 3.6.2 and
-kotlinx.serialization 1.13.0 are compiled with Kotlin 2.3 and 2.4, which 2.4.21 reads too. Kotest is 6.2.7, the
+kotlinx.serialization 1.13.0 are compiled with Kotlin 2.3 and 2.4, which 2.5.0 reads too. Kotest is 6.2.7, the
 version the Kotest extensions are built with.
 
 ## Repository layout

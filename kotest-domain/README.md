@@ -5,7 +5,7 @@ from a check-in to a later check-out, prices with a long-stay and a loyalty disc
 card, transfer, voucher or at the desk. Its tests are Kotest property tests: they run the rules over hundreds of
 generated rooms, guests and booking requests, and judge every answer with a second calculation written in the test.
 
-Gradle (Kotlin DSL), Kotlin 2.4.21 compiling for JVM 17, built with JDK 21. It builds on its own:
+Gradle (Kotlin DSL), Kotlin 2.5.0 compiling for JVM 17, built with JDK 21. It builds on its own:
 
 ```bash
 ../gradlew check   # or, from the repository root: ./gradlew -p kotest-domain check
