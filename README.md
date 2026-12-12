@@ -47,7 +47,8 @@ One showcase at a time:
 | `kotlinVersion` | The version of random-data-generator-kotlin (its `kotlin-dsl` and `kotest-extensions` modules): `0.1.0`, from Maven Central |
 
 - With released versions, `scripts/install_core.sh` and `scripts/install_kotlin.sh` do nothing. A development build
-  (`0.1.0-dev.<first 12 characters>`, with `coreRevision` or `kotlinRevision` naming its commit) is built from a
+  (`<X.Y.Z>-dev.<first 12 characters>`, with X.Y.Z the next release of the pinned repository, for example
+  `0.2.0-dev.<sha12>`, and `coreRevision` or `kotlinRevision` naming its commit) is built from a
   fresh clone and installed into Maven local, with the commit and each jar's SHA-256 recorded beside the jar;
   `RDG_CORE_REINSTALL=1` and `RDG_KOTLIN_REINSTALL=1` build it again.
 - The kotlin version must be built against the same core, because a showcase cannot take two versions of core: the

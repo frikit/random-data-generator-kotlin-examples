@@ -11,9 +11,9 @@ val rdgKotlinVersion = providers.gradleProperty("rdgKotlinVersion").get()
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        // Until random-data-generator is on Maven Central, core, the Kotlin DSL and the Kotest extensions are the
-        // development builds that scripts/install_core.sh and scripts/install_kotlin.sh install to Maven local.
-        // Nothing else may come from Maven local, and these three come from nowhere else.
+        // A released version comes from Maven Central. When a pin is a development build, core, the Kotlin DSL and
+        // the Kotest extensions come from Maven local, where scripts/install_core.sh and scripts/install_kotlin.sh
+        // install them; nothing else may come from Maven local, and these three come from nowhere else.
         if (rdgCoreVersion.contains("-dev.") || rdgKotlinVersion.contains("-dev.")) {
             exclusiveContent {
                 forRepository { mavenLocal() }
@@ -42,8 +42,8 @@ if (!currentJava.isCompatibleWith(org.gradle.api.JavaVersion.VERSION_21)) {
 }
 
 // A development version must be the jar that the install script built: the script records the commit it built and
-// the jar's SHA-256 next to the jar, and the version names the first 12 characters of that commit, so a jar
-// installed some other way fails here.
+// the jar's SHA-256 next to the jar, and the version is <X.Y.Z>-dev.<the first 12 characters of that commit>, X.Y.Z
+// being the next release, so a jar installed some other way fails here.
 fun requireInstalledByScript(
     module: String,
     version: String,
@@ -72,7 +72,8 @@ fun requireInstalledByScript(
                         .trim()
                         .split(" ")
                         .let { it[0] to it.getOrElse(1) { "" } }
-                version == "0.1.0-dev.${revision.take(12)}" && recorded == digest
+                val named = Regex("""[0-9]+\.[0-9]+\.[0-9]+-dev\.${Regex.escape(revision.take(12))}""")
+                named.matches(version) && recorded == digest
             }
     if (!installed) {
         throw org.gradle.api.GradleException(

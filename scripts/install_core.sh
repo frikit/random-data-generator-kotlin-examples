@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Installs random-data-generator-core at coreRevision (gradle.properties) to Maven local as coreVersion, the
-# development version 0.1.0-dev.<first 12 characters of coreRevision>, where the showcases find it until core is on
-# Maven Central. It builds a fresh clone of that commit: the sibling
-# checkout ${RDG_CORE_DIR:-../random-data-generator-core} when it has the commit, else GitHub. The checkout itself
-# is never touched. Core's own build and verification metadata produce the jar.
+# A released coreVersion (gradle.properties) comes from Maven Central, and this script does nothing. Only a
+# development build is built from its revision: it installs random-data-generator-core at coreRevision to Maven local
+# as coreVersion, the development version <X.Y.Z>-dev.<first 12 characters of coreRevision>, with X.Y.Z core's next
+# release (for example 0.2.0-dev.<sha12>), where the showcases find it. It builds a fresh clone of that commit: the
+# sibling checkout ${RDG_CORE_DIR:-../random-data-generator-core} when it has the commit, else GitHub. The checkout
+# itself is never touched. Core's own build and verification metadata produce the jar.
 #
 # It records the commit and the jar's SHA-256 next to the jar, and installs again when either differs; the Gradle
 # showcases' settings refuse a jar whose record does not match, so a jar installed some other way is never used.
@@ -27,8 +28,9 @@ if [[ ! "$core_revision" =~ ^[0-9a-f]{40}$ ]]; then
   echo "coreRevision in gradle.properties must be a full 40-character commit SHA, not '$core_revision'." >&2
   exit 1
 fi
-if [[ "$core_version" != "0.1.0-dev.${core_revision:0:12}" ]]; then
-  echo "coreVersion $core_version must be 0.1.0-dev.${core_revision:0:12}, named after coreRevision." >&2
+if [[ ! "$core_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-dev\.${core_revision:0:12}$ ]]; then
+  echo "coreVersion $core_version must be <X.Y.Z>-dev.${core_revision:0:12}, with X.Y.Z core's next release" >&2
+  echo "and the first 12 characters of coreRevision after -dev." >&2
   exit 1
 fi
 

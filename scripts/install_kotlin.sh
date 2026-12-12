@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Installs the random-data-generator-kotlin modules (kotlin-dsl, kotest-extensions) at kotlinRevision
-# (gradle.properties) to Maven local as kotlinVersion, the development version 0.1.0-dev.<first 12 characters of
-# kotlinRevision>, for the showcases, until they are on Maven Central. It builds a fresh clone of that commit: the
-# sibling checkout ${RDG_KOTLIN_DIR:-../random-data-generator-kotlin} when it has the commit, else GitHub. The checkout
-# itself is never touched. The kotlin repository's own build and verification metadata produce the jars.
+# A released kotlinVersion (gradle.properties) comes from Maven Central, and this script does nothing. Only a
+# development build is built from its revision: it installs the random-data-generator-kotlin modules (kotlin-dsl,
+# kotest-extensions) at kotlinRevision to Maven local as kotlinVersion, the development version
+# <X.Y.Z>-dev.<first 12 characters of kotlinRevision>, with X.Y.Z kotlin's next release (for example
+# 0.2.0-dev.<sha12>), for the showcases. It builds a fresh clone of that commit: the sibling checkout
+# ${RDG_KOTLIN_DIR:-../random-data-generator-kotlin} when it has the commit, else GitHub. The checkout itself is never
+# touched. The kotlin repository's own build and verification metadata produce the jars.
 #
 # The kotlin modules depend on the core commit that the kotlin repository pins, and a showcase cannot take two core
 # versions, so the kotlin commit must pin the same coreRevision as this repository: core moves first, then kotlin,
@@ -35,8 +37,9 @@ if [[ ! "$kotlin_revision" =~ ^[0-9a-f]{40}$ ]]; then
   echo "kotlinRevision in gradle.properties must be a full 40-character commit SHA, not '$kotlin_revision'." >&2
   exit 1
 fi
-if [[ "$kotlin_version" != "0.1.0-dev.${kotlin_revision:0:12}" ]]; then
-  echo "kotlinVersion $kotlin_version must be 0.1.0-dev.${kotlin_revision:0:12}, named after kotlinRevision." >&2
+if [[ ! "$kotlin_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-dev\.${kotlin_revision:0:12}$ ]]; then
+  echo "kotlinVersion $kotlin_version must be <X.Y.Z>-dev.${kotlin_revision:0:12}, with X.Y.Z kotlin's next release" >&2
+  echo "and the first 12 characters of kotlinRevision after -dev." >&2
   exit 1
 fi
 
@@ -80,8 +83,8 @@ if ! git -C "$work/kotlin" merge-base --is-ancestor "$kotlin_revision" origin/ma
 fi
 git -C "$work/kotlin" -c advice.detachedHead=false checkout --quiet "$kotlin_revision"
 
-# Both the core version and, while core is a development build, the core commit must match: once core is released,
-# both repositories drop coreRevision, and the version alone names the core.
+# Both the core version and, when core is a development build, the core commit must match: for a released core,
+# neither repository sets coreRevision, and the version alone names the core.
 kotlin_core_version="$(property coreVersion "$work/kotlin/gradle.properties")"
 kotlin_core_revision="$(property coreRevision "$work/kotlin/gradle.properties")"
 if [[ "$kotlin_core_version" != "$core_version" || "$kotlin_core_revision" != "$core_revision" ]]; then
