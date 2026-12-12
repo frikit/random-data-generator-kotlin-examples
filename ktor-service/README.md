@@ -8,9 +8,8 @@ validation rule, which must be refused with 400.
 Gradle (Kotlin DSL), Kotlin 2.4.21 compiling for JVM 17, built with JDK 21. It builds on its own:
 
 ```bash
-../scripts/install_core.sh && ../scripts/install_kotlin.sh   # the pinned development builds, once
-../gradlew check                                             # or, from the repository root: ./gradlew -p ktor-service check
-../gradlew run                                               # the service on http://localhost:8080/customers
+../gradlew check   # or, from the repository root: ./gradlew -p ktor-service check
+../gradlew run     # the service on http://localhost:8080/customers
 ```
 
 ## The service

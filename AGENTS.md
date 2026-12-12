@@ -48,9 +48,11 @@ its README names**, so what a reader copies from it works.
 
 - **A JDK 21 or later** as `JAVA_HOME` (on macOS, `/usr/libexec/java_home -v 21`); the code targets Java 17.
 - **On `PATH`:** `git` and `python3` (the documentation check).
-- **Network:** Maven Central and the plugin repositories of the builds; GitHub when a sibling checkout lacks a
-  pinned commit.
-- **The pinned builds:** `scripts/install_core.sh` and `scripts/install_kotlin.sh` build core at `coreRevision` and kotlin at
+- **Network:** Maven Central and the plugin repositories of the builds; GitHub when a development build is pinned
+  and a sibling checkout lacks its commit.
+- **The pinned builds:** the pins are the released 0.1.0 of core and kotlin, from Maven Central, and the install
+  scripts do nothing. For a development build (`0.1.0-dev.<sha12>` with `coreRevision` or `kotlinRevision`),
+  `scripts/install_core.sh` and `scripts/install_kotlin.sh` build core at `coreRevision` and kotlin at
   `kotlinRevision` from the sibling checkouts `../random-data-generator-core` and `../random-data-generator-kotlin` (or
   `RDG_CORE_DIR`, `RDG_KOTLIN_DIR`) when they have those commits, else from GitHub, and never touch the checkouts.
   `RDG_CORE_REINSTALL=1` and `RDG_KOTLIN_REINSTALL=1` build them again.
@@ -67,9 +69,9 @@ its README names**, so what a reader copies from it works.
 | `ktor-service/` | A Ktor 3 customer service; `CustomerFixtures` holds the generated requests and the breakages for invalid ones |
 | `scripts/check.sh` | The gate |
 | `scripts/verify_contributor_docs.py`, `scripts/contributor-docs-allowlist.txt` | The docs check that `scripts/check.sh` runs first, and its exceptions |
-| `scripts/install_core.sh`, `scripts/install_kotlin.sh` | Build the pinned commits and install them into Maven local |
+| `scripts/install_core.sh`, `scripts/install_kotlin.sh` | Build a pinned development build's commits and install them into Maven local; nothing for a release |
 | `scripts/verify_pins.sh` | Fails when a showcase's build names other versions than the pins |
-| `gradle.properties` | The pins: `coreRevision`, `coreVersion`, `kotlinRevision`, `kotlinVersion` |
+| `gradle.properties` | The pins: `coreVersion` and `kotlinVersion` (with `coreRevision` and `kotlinRevision` for a development build) |
 | `gradlew`, `gradle/wrapper/` | The wrapper every showcase runs with (`./gradlew -p <showcase>`) |
 
 ## Commands
@@ -89,10 +91,10 @@ recipe; `kotest-domain/README.md` shows how to replay with both.
 
 ## How to work
 
-- **Reading the API.** Use the family's documentation and the public API of the pinned commits
+- **Reading the API.** Use the family's documentation and the public API of the pinned versions
   ([RdgDsl.kt](https://github.com/frikit/random-data-generator-kotlin/blob/main/kotlin-dsl/src/main/kotlin/io/github/frikit/rdg/dsl/RdgDsl.kt)
   and [RdgArb.kt](https://github.com/frikit/random-data-generator-kotlin/blob/main/kotest-extensions/src/main/kotlin/io/github/frikit/rdg/kotest/RdgArb.kt)
-  on random-data-generator-kotlin's `main`; the pinned commit is `kotlinRevision`), not memory. Where the
+  on random-data-generator-kotlin's `main`; the pinned release is `kotlinVersion`, tagged `v<version>`), not memory. Where the
   library does not do what a showcase needs, say so in the showcase's README and handle it in the open (a rule, a
   type rule, a fixture), never by hiding it.
 - **Adding a showcase** (after the owner agrees):
@@ -105,9 +107,11 @@ recipe; `kotest-domain/README.md` shows how to replay with both.
   4. Tests that generate many objects and judge them with something independent of the library (a second model of
      the rules, a recalculation, a parser), plus at least one that shows the check refuses bad data.
   5. A step in `scripts/check.sh`, a row in the README's showcase table and in the layout tables here.
-- **Moving the pins:** change `coreRevision` and `coreVersion` (`0.1.0-dev.<first 12 characters>`), or `kotlinRevision`
-  and `kotlinVersion`, together, in `gradle.properties` and in every showcase's `gradle.properties`; the kotlin commit
-  must pin the same core commit. Both commits must be on their repository's `main`. Then reread what `AGENTS.md` and the READMEs say
+- **Moving the pins:** change `coreVersion` and `kotlinVersion` in `gradle.properties` and in every showcase's
+  `gradle.properties`; the kotlin version must be built against the same core. For a development build, set
+  `coreRevision` and `coreVersion` (`0.1.0-dev.<first 12 characters>`), or `kotlinRevision` and `kotlinVersion`,
+  together; the kotlin commit must pin the same core commit, and both commits must be on their repository's `main`.
+  Then reread what `AGENTS.md` and the READMEs say
   about the library's behaviour: a new pin can make a sentence untrue.
 - **Upgrading a dependency** (after the owner agrees): change its version in each showcase's `build.gradle.kts`
   and in the README's "Versions" section, to the latest stable release on Maven Central, run `scripts/check.sh`,
