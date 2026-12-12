@@ -8,8 +8,7 @@ generated rooms, guests and booking requests, and judge every answer with a seco
 Gradle (Kotlin DSL), Kotlin 2.4.21 compiling for JVM 17, built with JDK 21. It builds on its own:
 
 ```bash
-../scripts/install_core.sh && ../scripts/install_kotlin.sh   # the pinned development builds, once
-../gradlew check                                             # or, from the repository root: ./gradlew -p kotest-domain check
+../gradlew check   # or, from the repository root: ./gradlew -p kotest-domain check
 ```
 
 ## The model
