@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Installs the random-data-generator-kotlin modules (kotlin-dsl, kotest-extensions) at kotlinRevision
-# (gradle.properties) to Maven local as kotlinVersion, the development version 0.1.0-dev.<first 12 characters of
-# kotlinRevision>, for the showcases, until they are on Maven Central. It builds a fresh clone of that commit: the
-# sibling checkout ${RDG_KOTLIN_DIR:-../random-data-generator-kotlin} when it has the commit, else GitHub. The checkout
-# itself is never touched. The kotlin repository's own build and verification metadata produce the jars.
+# (gradle.properties) to Maven local as kotlinVersion, the development version <X.Y.Z>-dev.<first 12 characters of
+# kotlinRevision>, with X.Y.Z kotlin's next release (for example 0.2.0-dev.<sha12>), for the showcases, until they
+# are on Maven Central. It builds a fresh clone of that commit: the sibling checkout
+# ${RDG_KOTLIN_DIR:-../random-data-generator-kotlin} when it has the commit, else GitHub. The checkout itself is never
+# touched. The kotlin repository's own build and verification metadata produce the jars.
 #
 # The kotlin modules depend on the core commit that the kotlin repository pins, and a showcase cannot take two core
 # versions, so the kotlin commit must pin the same coreRevision as this repository: core moves first, then kotlin,
@@ -35,8 +36,9 @@ if [[ ! "$kotlin_revision" =~ ^[0-9a-f]{40}$ ]]; then
   echo "kotlinRevision in gradle.properties must be a full 40-character commit SHA, not '$kotlin_revision'." >&2
   exit 1
 fi
-if [[ "$kotlin_version" != "0.1.0-dev.${kotlin_revision:0:12}" ]]; then
-  echo "kotlinVersion $kotlin_version must be 0.1.0-dev.${kotlin_revision:0:12}, named after kotlinRevision." >&2
+if [[ ! "$kotlin_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-dev\.${kotlin_revision:0:12}$ ]]; then
+  echo "kotlinVersion $kotlin_version must be <X.Y.Z>-dev.${kotlin_revision:0:12}, with X.Y.Z kotlin's next release" >&2
+  echo "and the first 12 characters of kotlinRevision after -dev." >&2
   exit 1
 fi
 
