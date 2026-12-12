@@ -11,9 +11,9 @@ val rdgKotlinVersion = providers.gradleProperty("rdgKotlinVersion").get()
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        // Until random-data-generator is on Maven Central, core, the Kotlin DSL and the Kotest extensions are the
-        // development builds that scripts/install_core.sh and scripts/install_kotlin.sh install to Maven local.
-        // Nothing else may come from Maven local, and these three come from nowhere else.
+        // A released version comes from Maven Central. When a pin is a development build, core, the Kotlin DSL and
+        // the Kotest extensions come from Maven local, where scripts/install_core.sh and scripts/install_kotlin.sh
+        // install them; nothing else may come from Maven local, and these three come from nowhere else.
         if (rdgCoreVersion.contains("-dev.") || rdgKotlinVersion.contains("-dev.")) {
             exclusiveContent {
                 forRepository { mavenLocal() }

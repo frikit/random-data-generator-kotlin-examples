@@ -144,8 +144,9 @@ Eight repositories under [github.com/frikit](https://github.com/frikit), checked
 | [random-data-generator-kotlin-examples](https://github.com/frikit/random-data-generator-kotlin-examples) | Showcase projects in Kotlin | core, kotlin |
 | [random-data-generator-scala-examples](https://github.com/frikit/random-data-generator-scala-examples) | Showcase projects in Scala | core, scala |
 
-Until a repository is on Maven Central, the repositories that build against it pin one of its merged commits, as a
-`0.2.0-dev.<sha12>` version that the install scripts build. A change that crosses repositories lands in this order:
+The repositories that build against another one pin its released version, from Maven Central. To use a change that
+is merged but not yet released, they pin one of its merged commits instead, as a `0.2.0-dev.<sha12>` version that
+the install scripts build. A change that crosses repositories lands in this order:
 core first, then each repository moves its pin to the merged commit (java before kotlin), the benchmarks and
 `-examples` repositories last. The user guides of every module are on the [documentation site](https://frikit.github.io/random-data-generator-core/).
 

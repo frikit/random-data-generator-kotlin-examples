@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Installs the random-data-generator-kotlin modules (kotlin-dsl, kotest-extensions) at kotlinRevision
-# (gradle.properties) to Maven local as kotlinVersion, the development version <X.Y.Z>-dev.<first 12 characters of
-# kotlinRevision>, with X.Y.Z kotlin's next release (for example 0.2.0-dev.<sha12>), for the showcases, until they
-# are on Maven Central. It builds a fresh clone of that commit: the sibling checkout
+# A released kotlinVersion (gradle.properties) comes from Maven Central, and this script does nothing. Only a
+# development build is built from its revision: it installs the random-data-generator-kotlin modules (kotlin-dsl,
+# kotest-extensions) at kotlinRevision to Maven local as kotlinVersion, the development version
+# <X.Y.Z>-dev.<first 12 characters of kotlinRevision>, with X.Y.Z kotlin's next release (for example
+# 0.2.0-dev.<sha12>), for the showcases. It builds a fresh clone of that commit: the sibling checkout
 # ${RDG_KOTLIN_DIR:-../random-data-generator-kotlin} when it has the commit, else GitHub. The checkout itself is never
 # touched. The kotlin repository's own build and verification metadata produce the jars.
 #
@@ -82,8 +83,8 @@ if ! git -C "$work/kotlin" merge-base --is-ancestor "$kotlin_revision" origin/ma
 fi
 git -C "$work/kotlin" -c advice.detachedHead=false checkout --quiet "$kotlin_revision"
 
-# Both the core version and, while core is a development build, the core commit must match: once core is released,
-# both repositories drop coreRevision, and the version alone names the core.
+# Both the core version and, when core is a development build, the core commit must match: for a released core,
+# neither repository sets coreRevision, and the version alone names the core.
 kotlin_core_version="$(property coreVersion "$work/kotlin/gradle.properties")"
 kotlin_core_revision="$(property coreRevision "$work/kotlin/gradle.properties")"
 if [[ "$kotlin_core_version" != "$core_version" || "$kotlin_core_revision" != "$core_revision" ]]; then
