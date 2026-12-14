@@ -3,7 +3,7 @@
 # development build is built from its revision: it installs the random-data-generator-kotlin modules (kotlin-dsl,
 # kotest-extensions) at kotlinRevision to Maven local as kotlinVersion, the development version
 # <X.Y.Z>-dev.<first 12 characters of kotlinRevision>, with X.Y.Z kotlin's next release (for example
-# 0.2.0-dev.<sha12>), for the showcases. It builds a fresh clone of that commit: the sibling checkout
+# 0.3.0-dev.<sha12>), for the showcases. It builds a fresh clone of that commit: the sibling checkout
 # ${RDG_KOTLIN_DIR:-../random-data-generator-kotlin} when it has the commit, else GitHub. The checkout itself is never
 # touched. The kotlin repository's own build and verification metadata produce the jars.
 #
