@@ -7,7 +7,7 @@ showcase is a directory with its own build and a README that says what it shows 
 the demonstration.
 
 - **Documentation of the Kotlin API:** [frikit.github.io/random-data-generator-core/kotlin/](https://frikit.github.io/random-data-generator-core/kotlin/)
-- **Status:** the showcases build against the released 0.1.0 of random-data-generator-core and
+- **Status:** the showcases build against the released 0.2.0 of random-data-generator-core and
   random-data-generator-kotlin from Maven Central.
 
 ## Showcases
@@ -43,8 +43,8 @@ One showcase at a time:
 
 | Property | What it is |
 | --- | --- |
-| `coreVersion` | The version of random-data-generator-core: `0.1.0`, from Maven Central |
-| `kotlinVersion` | The version of random-data-generator-kotlin (its `kotlin-dsl` and `kotest-extensions` modules): `0.1.0`, from Maven Central |
+| `coreVersion` | The version of random-data-generator-core: `0.2.0`, from Maven Central |
+| `kotlinVersion` | The version of random-data-generator-kotlin (its `kotlin-dsl` and `kotest-extensions` modules): `0.2.0`, from Maven Central |
 
 - With released versions, `scripts/install_core.sh` and `scripts/install_kotlin.sh` do nothing. A development build
   (`<X.Y.Z>-dev.<first 12 characters>`, with X.Y.Z the next release of the pinned repository, for example
@@ -62,7 +62,7 @@ One showcase at a time:
 
 ## Versions
 
-The showcases build with the Kotlin 2.5.0 compiler, the version random-data-generator-kotlin 0.1.0 is built with. The
+The showcases build with the Kotlin 2.5.0 compiler, the version random-data-generator-kotlin 0.2.0 is built with. The
 family's jars are compiled for Kotlin language and API 2.2 and JVM 17, so any newer compiler reads them; Ktor 3.6.2 and
 kotlinx.serialization 1.13.0 are compiled with Kotlin 2.3 and 2.4, which 2.5.0 reads too. Kotest is 6.2.7, the
 version the Kotest extensions are built with.

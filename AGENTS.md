@@ -50,7 +50,7 @@ its README names**, so what a reader copies from it works.
 - **On `PATH`:** `git` and `python3` (the documentation check).
 - **Network:** Maven Central and the plugin repositories of the builds; GitHub when a development build is pinned
   and a sibling checkout lacks its commit.
-- **The pinned builds:** the pins are the released 0.1.0 of core and kotlin, from Maven Central, and the install
+- **The pinned builds:** the pins are the released 0.2.0 of core and kotlin, from Maven Central, and the install
   scripts do nothing. For a development build (`0.2.0-dev.<sha12>` with `coreRevision` or `kotlinRevision`),
   `scripts/install_core.sh` and `scripts/install_kotlin.sh` build core at `coreRevision` and kotlin at
   `kotlinRevision` from the sibling checkouts `../random-data-generator-core` and `../random-data-generator-kotlin` (or
